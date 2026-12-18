@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Revision: frontier switched to a plain list after timing the examples.
 """Shortest path (in moves) from S to E for every maze in the input file.
 
 Each maze is padded with a wall border so neighbour steps need no bounds
@@ -7,7 +8,6 @@ finds the distance.  Unreachable exits answer -1.
 """
 import os
 import sys
-from array import array
 
 
 def solve_maze(rows):
@@ -25,11 +25,11 @@ def solve_maze(rows):
         return 1
     seen = bytearray(len(grid))
     seen[start] = 1
-    frontier = array("i", [start])
+    frontier = [start]  # plain list: faster appends than array("i")
     distance = 0
     while frontier:
         distance += 1
-        nxt = array("i")
+        nxt = []
         append = nxt.append
         for cell in frontier:
             for nb in (cell - 1, cell + 1, cell - stride, cell + stride):
