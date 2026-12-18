@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Revision: frontier switched to a plain list after timing the examples.
+# Revision: frontier switched to a plain list after timing the examples;
+# the padded border keeps neighbour steps free of bounds checks.
 """Shortest path (in moves) from S to E for every maze in the input file.
 
 Each maze is padded with a wall border so neighbour steps need no bounds
