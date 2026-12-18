@@ -24,6 +24,7 @@ def solve_maze(rows):
     goal = grid.index(69)   # 'E'
     if abs(start - goal) == 1 or abs(start - goal) == stride:
         return 1
+    # A byte per cell beats a set of tuples on the big practice mazes.
     seen = bytearray(len(grid))
     seen[start] = 1
     frontier = [start]  # plain list: faster appends than array("i")
